@@ -40,6 +40,12 @@ export default function Navbar() {
             <Building2 className="h-4 w-4" />
             <span>Property Portal</span>
           </Link>
+          <Link
+            href="/admin"
+            className="rounded-lg px-3 py-1.5 transition hover:bg-slate-100 hover:text-indigo-600"
+          >
+            Admin
+          </Link>
         </nav>
       </div>
     </header>
