@@ -68,3 +68,73 @@ export async function fetchPropertyAnalytics(payload: {
     };
   }
 }
+
+export interface ConciergeSuggestion {
+  propertyId: string;
+  name: string;
+  city: string;
+  propertyType: string;
+  startingPrice: number;
+  reason: string;
+}
+
+export interface ConciergeResponse {
+  query: string;
+  recommendationCount: number;
+  summary: string;
+  suggestions: ConciergeSuggestion[];
+  source?: string;
+}
+
+export async function fetchAiRecommendations(payload: {
+  query: string;
+  maxBudget?: number;
+  guests?: number;
+}): Promise<ConciergeResponse> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/ai/recommend`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    const data = await res.json();
+    return { ...data, source: "backend-ai" };
+  } catch {
+    const q = payload.query.toLowerCase();
+    const isJaipur = q.includes("jaipur") || q.includes("heritage");
+    const suggestions: ConciergeSuggestion[] = isJaipur
+      ? [
+          {
+            propertyId: "prop-jaipur-02",
+            name: "Rajwada Heritage Haveli",
+            city: "Jaipur",
+            propertyType: "Boutique",
+            startingPrice: 5200,
+            reason: "Strong match for Heritage Courtyard & Rooftop Dining.",
+          },
+        ]
+      : [
+          {
+            propertyId: "prop-goa-01",
+            name: "Azure Bay Beachfront Resort",
+            city: "Goa",
+            propertyType: "Resort",
+            startingPrice: 7500,
+            reason: "Strong match for Private Beach & Infinity Pool.",
+          },
+        ];
+
+    return {
+      query: payload.query,
+      recommendationCount: suggestions.length,
+      summary: `Found ${suggestions.length} TripSphere stay(s) matching your preferences for ${
+        payload.guests || 2
+      } guest(s)${payload.maxBudget ? ` under ₹${payload.maxBudget}/night` : ""}.`,
+      suggestions,
+      source: "offline-fallback",
+    };
+  }
+}

@@ -22,6 +22,7 @@ Full-stack travel booking and hospitality inventory platform built with Next.js 
 - [x] **Assessment 08 — Deployment & Observability**: Render Blueprint (`render.yaml`), Vercel config (`frontend/vercel.json`), `/api/metrics` endpoint, and metrics tests (`docs/assessment-08-deployment-observability.md`).
 - [x] **Assessment 09 — OpenAPI 3.0, Request Logging & Error Handling**: Correlation ID middleware (`X-Request-Id`), structured JSON request logs, centralized 404/error handlers, `GET /api/docs/openapi.json`, and automated tests (`docs/assessment-09-openapi-logging.md`).
 - [x] **Assessment 10 — Admin Analytics Dashboard & Wiring**: Typed frontend API client (`src/lib/api.ts`), `/admin` telemetry & ADR/RevPAR dashboard, and Jest test suite (`docs/assessment-10-admin-dashboard.md`).
+- [x] **Assessment 11 — AI Travel Concierge UI**: Natural-language stay recommendation page wired to `/api/ai/recommend`, budget/guest filters, offline fallback, and Jest tests (`docs/assessment-11-ai-concierge-ui.md`).
 
 ## Local Setup & Verification
 ```bash
