@@ -6,6 +6,7 @@ import sellersRouter from "./routes/sellers.js";
 import catalogRouter from "./routes/catalog.js";
 import ordersRouter from "./routes/orders.js";
 import aiRouter from "./routes/ai.js";
+import pricingRouter from "./routes/pricing.js";
 
 const app = express();
 
@@ -27,6 +28,7 @@ app.use("/api/sellers", sellersRouter);
 app.use("/api/catalog", catalogRouter);
 app.use("/api/orders", ordersRouter);
 app.use("/api/ai", aiRouter);
+app.use("/api/pricing", pricingRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: `Route not found: ${req.method} ${req.originalUrl}` });

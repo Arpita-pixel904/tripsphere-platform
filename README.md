@@ -4,7 +4,7 @@ Full-stack travel booking and hospitality inventory platform built with Next.js 
 
 ## Architecture Overview
 - `frontend/` — Next.js App Router traveler search, checkout, itinerary management, and property manager portal.
-- `backend/` — Node.js/Express REST APIs for auth/RBAC, sellers, catalog, reservations, AI concierge orchestration, and PostgreSQL schema/migrations.
+- `backend/` — Node.js/Express API gateway for auth/RBAC, sellers, catalog, reservations, AI concierge orchestration, PostgreSQL schema/migrations, and pricing-service proxy.
 - `pricing-service/` — Python FastAPI microservice for dynamic pricing quotes and hospitality KPI analytics (ADR, RevPAR, Occupancy).
 - `docker-compose.yml` — Full local multi-container orchestration.
 - `.github/workflows/ci.yml` — Automated CI tests for all three services.
@@ -17,6 +17,7 @@ Full-stack travel booking and hospitality inventory platform built with Next.js 
 - [x] **Assessment 04 — PostgreSQL Schema & Migrations**: Normalized SQL schema, indexes, idempotent seed script, `pg.Pool` helper, migration runner, and schema contract tests (`docs/assessment-04-database-schema.md`).
 - [x] **Assessment 05 — Dynamic Pricing & Analytics Service**: FastAPI dynamic pricing engine, weekend/occupancy/season adjustments, ADR/RevPAR analytics, and pytest suite (`docs/assessment-05-pricing-service.md`).
 - [x] **Assessment 06 — Docker & CI/CD Pipeline**: Multi-service Dockerfiles, `docker-compose.yml` with PostgreSQL auto-seeding, and GitHub Actions CI (`docs/assessment-06-docker-cicd.md`).
+- [x] **Assessment 07 — Service Integration & Pricing Proxy**: Resilient Node-to-FastAPI proxy client with timeout and deterministic fallback, `/api/pricing/*` routes, and integration tests (`docs/assessment-07-service-integration.md`).
 
 ## Local Setup & Verification
 ```bash
