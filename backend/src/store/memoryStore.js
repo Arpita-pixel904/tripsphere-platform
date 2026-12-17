@@ -1,0 +1,88 @@
+export function calculateNights(checkIn, checkOut) {
+  const start = new Date(checkIn);
+  const end = new Date(checkOut);
+  const diffMs = end.getTime() - start.getTime();
+  if (Number.isNaN(diffMs) || diffMs <= 0) return 0;
+  return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+}
+
+export const createInitialStore = () => ({
+  sellers: [
+    {
+      id: "seller-01",
+      companyName: "Azure Hospitality Group",
+      contactEmail: "ops@azurehospitality.in",
+      city: "Goa",
+      verified: true,
+      createdAt: "2026-12-01T10:00:00.000Z",
+    },
+    {
+      id: "seller-02",
+      companyName: "Rajwada Heritage Stays",
+      contactEmail: "desk@rajwadastays.in",
+      city: "Jaipur",
+      verified: true,
+      createdAt: "2026-12-02T10:00:00.000Z",
+    },
+  ],
+  properties: [
+    {
+      id: "prop-goa-01",
+      sellerId: "seller-01",
+      name: "Azure Bay Beachfront Resort",
+      city: "Goa",
+      country: "India",
+      propertyType: "Resort",
+      rating: 4.8,
+      highlights: ["Private Beach", "Infinity Pool", "Airport Shuttle", "Free Wi-Fi"],
+      rooms: [
+        {
+          id: "room-goa-deluxe",
+          name: "Ocean View Deluxe Suite",
+          maxGuests: 3,
+          basePricePerNight: 7500,
+          availableRooms: 6,
+          cancellationPolicy: "FREE_CANCELLATION",
+        },
+        {
+          id: "room-goa-villa",
+          name: "Private Plunge Pool Villa",
+          maxGuests: 4,
+          basePricePerNight: 14500,
+          availableRooms: 2,
+          cancellationPolicy: "PARTIAL_REFUND",
+        },
+      ],
+    },
+    {
+      id: "prop-jaipur-02",
+      sellerId: "seller-02",
+      name: "Rajwada Heritage Haveli",
+      city: "Jaipur",
+      country: "India",
+      propertyType: "Boutique",
+      rating: 4.7,
+      highlights: ["Heritage Courtyard", "Rooftop Dining", "Spa & Ayurveda"],
+      rooms: [
+        {
+          id: "room-jai-royal",
+          name: "Royal Courtyard Room",
+          maxGuests: 2,
+          basePricePerNight: 5200,
+          availableRooms: 8,
+          cancellationPolicy: "FREE_CANCELLATION",
+        },
+      ],
+    },
+  ],
+  orders: [],
+});
+
+export const store = createInitialStore();
+
+export function resetStore() {
+  const fresh = createInitialStore();
+  store.sellers = fresh.sellers;
+  store.properties = fresh.properties;
+  store.orders = fresh.orders;
+}
