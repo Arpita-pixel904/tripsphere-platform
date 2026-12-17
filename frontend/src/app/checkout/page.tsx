@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { INITIAL_PROPERTIES, calculateNights } from "@/data/mockProperties";
 import { BookingRecord } from "@/types/travel";
 
-export default function CheckoutPage() {
+function CheckoutContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -204,5 +204,19 @@ export default function CheckoutPage() {
         </div>
       </aside>
     </div>
+  );
+}
+
+export default function CheckoutPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="rounded-2xl bg-white p-8 text-center text-sm text-slate-600 shadow-sm">
+          Loading checkout details...
+        </div>
+      }
+    >
+      <CheckoutContent />
+    </Suspense>
   );
 }

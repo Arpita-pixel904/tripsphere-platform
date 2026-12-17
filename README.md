@@ -1,11 +1,13 @@
 # TripSphere — Travel Search, Hotel Inventory & Reservation Platform
 
-Full-stack travel booking and hospitality inventory platform built with Next.js (TypeScript, Tailwind CSS), Node.js/Express (ES Modules), Python FastAPI, PostgreSQL, and automated testing.
+Full-stack travel booking and hospitality inventory platform built with Next.js (TypeScript, Tailwind CSS), Node.js/Express (ES Modules), Python FastAPI, PostgreSQL, Docker, and GitHub Actions CI/CD.
 
 ## Architecture Overview
 - `frontend/` — Next.js App Router traveler search, checkout, itinerary management, and property manager portal.
 - `backend/` — Node.js/Express REST APIs for auth/RBAC, sellers, catalog, reservations, AI concierge orchestration, and PostgreSQL schema/migrations.
 - `pricing-service/` — Python FastAPI microservice for dynamic pricing quotes and hospitality KPI analytics (ADR, RevPAR, Occupancy).
+- `docker-compose.yml` — Full local multi-container orchestration.
+- `.github/workflows/ci.yml` — Automated CI tests for all three services.
 - `docs/` — Per-assessment design and verification notes.
 
 ## Completed Assessments
@@ -14,18 +16,14 @@ Full-stack travel booking and hospitality inventory platform built with Next.js 
 - [x] **Assessment 03 — Auth, RBAC & Security**: Salted scrypt hashing, JWT login/register, role-based access control, security headers, rate limiting, and automated auth tests (`docs/assessment-03-auth-security.md`).
 - [x] **Assessment 04 — PostgreSQL Schema & Migrations**: Normalized SQL schema, indexes, idempotent seed script, `pg.Pool` helper, migration runner, and schema contract tests (`docs/assessment-04-database-schema.md`).
 - [x] **Assessment 05 — Dynamic Pricing & Analytics Service**: FastAPI dynamic pricing engine, weekend/occupancy/season adjustments, ADR/RevPAR analytics, and pytest suite (`docs/assessment-05-pricing-service.md`).
+- [x] **Assessment 06 — Docker & CI/CD Pipeline**: Multi-service Dockerfiles, `docker-compose.yml` with PostgreSQL auto-seeding, and GitHub Actions CI (`docs/assessment-06-docker-cicd.md`).
 
 ## Local Setup & Verification
 ```bash
-# Frontend
-cd frontend
-npm install && npm test
+# Option A: Full stack via Docker Compose
+docker compose up --build
 
-# Backend
-cd ../backend
-npm install && npm test
-
-# Pricing Service
-cd ../pricing-service
-pip install -r requirements.txt
-pytest -v
+# Option B: Individual service tests
+cd frontend && npm install && npm test
+cd ../backend && npm install && npm test
+cd ../pricing-service && pip install -r requirements.txt && pytest -v
