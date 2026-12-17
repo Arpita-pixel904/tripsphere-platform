@@ -15,6 +15,8 @@ import reviewsRouter from "./routes/reviews.js";
 import wishlistRouter from "./routes/wishlist.js";
 import promosRouter from "./routes/promos.js";
 import loyaltyRouter from "./routes/loyalty.js";
+import auditRouter from "./routes/audit.js";
+import notificationsRouter from "./routes/notifications.js";
 
 const app = express();
 
@@ -45,6 +47,8 @@ app.use("/api/reviews", reviewsRouter);
 app.use("/api/wishlist", wishlistRouter);
 app.use("/api/promos", promosRouter);
 app.use("/api/loyalty", loyaltyRouter);
+app.use("/api/audit", auditRouter);
+app.use("/api/notifications", notificationsRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

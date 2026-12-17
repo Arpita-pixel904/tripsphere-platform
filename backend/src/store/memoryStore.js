@@ -116,6 +116,8 @@ export const createInitialStore = () => ({
       history: [],
     },
   },
+  auditLogs: [],
+  notifications: [],
 });
 
 export const store = createInitialStore();
@@ -130,4 +132,6 @@ export function resetStore() {
   store.wishlist = fresh.wishlist;
   store.promos = fresh.promos;
   store.loyaltyAccounts = fresh.loyaltyAccounts;
+  store.auditLogs = fresh.auditLogs;
+  store.notifications = fresh.notifications;
 }
