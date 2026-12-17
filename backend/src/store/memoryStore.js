@@ -77,6 +77,17 @@ export const createInitialStore = () => ({
   ],
   orders: [],
   users: [],
+  reviews: [
+    {
+      id: "rev-01",
+      propertyId: "prop-goa-01",
+      guestName: "Riya Sharma",
+      rating: 5,
+      comment: "Amazing ocean view and spotless pool area.",
+      createdAt: "2026-12-05T10:00:00.000Z",
+    },
+  ],
+  wishlist: [],
 });
 
 export const store = createInitialStore();
@@ -87,4 +98,6 @@ export function resetStore() {
   store.properties = fresh.properties;
   store.orders = fresh.orders;
   store.users = fresh.users;
+  store.reviews = fresh.reviews;
+  store.wishlist = fresh.wishlist;
 }

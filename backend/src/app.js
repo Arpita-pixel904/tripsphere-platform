@@ -11,6 +11,8 @@ import aiRouter from "./routes/ai.js";
 import pricingRouter from "./routes/pricing.js";
 import metricsRouter, { trackRequest } from "./routes/metrics.js";
 import docsRouter from "./routes/docs.js";
+import reviewsRouter from "./routes/reviews.js";
+import wishlistRouter from "./routes/wishlist.js";
 
 const app = express();
 
@@ -37,6 +39,8 @@ app.use("/api/ai", aiRouter);
 app.use("/api/pricing", pricingRouter);
 app.use("/api/metrics", metricsRouter);
 app.use("/api/docs", docsRouter);
+app.use("/api/reviews", reviewsRouter);
+app.use("/api/wishlist", wishlistRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
