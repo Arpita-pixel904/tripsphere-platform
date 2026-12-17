@@ -3,9 +3,10 @@
 Full-stack travel booking and hospitality inventory platform built with Next.js (TypeScript, Tailwind CSS), Node.js/Express (ES Modules), Python FastAPI, PostgreSQL, Docker, and GitHub Actions CI/CD.
 
 ## Architecture Overview
-- `frontend/` — Next.js App Router traveler search, checkout, itinerary management, and property manager portal.
-- `backend/` — Node.js/Express API gateway for auth/RBAC, sellers, catalog, reservations, AI concierge orchestration, PostgreSQL schema/migrations, and pricing-service proxy.
+- `frontend/` — Next.js App Router traveler search, checkout, itinerary management, and property manager portal (`vercel.json` ready).
+- `backend/` — Node.js/Express API gateway for auth/RBAC, sellers, catalog, reservations, AI concierge orchestration, PostgreSQL schema/migrations, pricing-service proxy, and `/api/metrics`.
 - `pricing-service/` — Python FastAPI microservice for dynamic pricing quotes and hospitality KPI analytics (ADR, RevPAR, Occupancy).
+- `render.yaml` — Render Blueprint for backend, pricing-service, and managed PostgreSQL.
 - `docker-compose.yml` — Full local multi-container orchestration.
 - `.github/workflows/ci.yml` — Automated CI tests for all three services.
 - `docs/` — Per-assessment design and verification notes.
@@ -18,6 +19,7 @@ Full-stack travel booking and hospitality inventory platform built with Next.js 
 - [x] **Assessment 05 — Dynamic Pricing & Analytics Service**: FastAPI dynamic pricing engine, weekend/occupancy/season adjustments, ADR/RevPAR analytics, and pytest suite (`docs/assessment-05-pricing-service.md`).
 - [x] **Assessment 06 — Docker & CI/CD Pipeline**: Multi-service Dockerfiles, `docker-compose.yml` with PostgreSQL auto-seeding, and GitHub Actions CI (`docs/assessment-06-docker-cicd.md`).
 - [x] **Assessment 07 — Service Integration & Pricing Proxy**: Resilient Node-to-FastAPI proxy client with timeout and deterministic fallback, `/api/pricing/*` routes, and integration tests (`docs/assessment-07-service-integration.md`).
+- [x] **Assessment 08 — Deployment & Observability**: Render Blueprint (`render.yaml`), Vercel config (`frontend/vercel.json`), `/api/metrics` endpoint, and metrics tests (`docs/assessment-08-deployment-observability.md`).
 
 ## Local Setup & Verification
 ```bash
