@@ -24,6 +24,7 @@ Full-stack travel booking and hospitality inventory platform built with Next.js 
 - [x] **Assessment 10 — Admin Analytics Dashboard & Wiring**: Typed frontend API client (`src/lib/api.ts`), `/admin` telemetry & ADR/RevPAR dashboard, and Jest test suite (`docs/assessment-10-admin-dashboard.md`).
 - [x] **Assessment 11 — AI Travel Concierge UI**: Natural-language stay recommendation page wired to `/api/ai/recommend`, budget/guest filters, offline fallback, and Jest tests (`docs/assessment-11-ai-concierge-ui.md`).
 - [x] **Assessment 12 — Reviews, Ratings & Wishlist API**: Traveler review submission with live rating recalculation, user-scoped wishlist CRUD, Zod validation, and Supertest tests (`docs/assessment-12-reviews-wishlist.md`).
+- [x] **Assessment 13 — Promo Codes & Loyalty Engine**: Active promo validation (`WELCOME10`, `FLAT1000`), discount capping, loyalty earn/redeem with tiers, and Supertest tests (`docs/assessment-13-promos-loyalty.md`).
 
 ## Local Setup & Verification
 ```bash

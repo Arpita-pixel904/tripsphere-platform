@@ -88,6 +88,34 @@ export const createInitialStore = () => ({
     },
   ],
   wishlist: [],
+  promos: [
+    {
+      code: "WELCOME10",
+      type: "PERCENT",
+      value: 10,
+      maxDiscount: 2000,
+      minBookingAmount: 3000,
+      active: true,
+      description: "10% off up to ₹2,000 on stays above ₹3,000",
+    },
+    {
+      code: "FLAT1000",
+      type: "FLAT",
+      value: 1000,
+      maxDiscount: 1000,
+      minBookingAmount: 6000,
+      active: true,
+      description: "Flat ₹1,000 off on bookings above ₹6,000",
+    },
+  ],
+  loyaltyAccounts: {
+    "arpita@example.com": {
+      userEmail: "arpita@example.com",
+      points: 1200,
+      tier: "SILVER",
+      history: [],
+    },
+  },
 });
 
 export const store = createInitialStore();
@@ -100,4 +128,6 @@ export function resetStore() {
   store.users = fresh.users;
   store.reviews = fresh.reviews;
   store.wishlist = fresh.wishlist;
+  store.promos = fresh.promos;
+  store.loyaltyAccounts = fresh.loyaltyAccounts;
 }

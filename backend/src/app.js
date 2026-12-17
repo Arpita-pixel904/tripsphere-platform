@@ -13,6 +13,8 @@ import metricsRouter, { trackRequest } from "./routes/metrics.js";
 import docsRouter from "./routes/docs.js";
 import reviewsRouter from "./routes/reviews.js";
 import wishlistRouter from "./routes/wishlist.js";
+import promosRouter from "./routes/promos.js";
+import loyaltyRouter from "./routes/loyalty.js";
 
 const app = express();
 
@@ -41,6 +43,8 @@ app.use("/api/metrics", metricsRouter);
 app.use("/api/docs", docsRouter);
 app.use("/api/reviews", reviewsRouter);
 app.use("/api/wishlist", wishlistRouter);
+app.use("/api/promos", promosRouter);
+app.use("/api/loyalty", loyaltyRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
