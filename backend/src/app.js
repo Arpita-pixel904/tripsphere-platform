@@ -1,5 +1,7 @@
 import express from "express";
 import cors from "cors";
+import { securityHeaders, createRateLimiter } from "./middleware/security.js";
+import authRouter from "./routes/auth.js";
 import sellersRouter from "./routes/sellers.js";
 import catalogRouter from "./routes/catalog.js";
 import ordersRouter from "./routes/orders.js";
@@ -7,6 +9,8 @@ import aiRouter from "./routes/ai.js";
 
 const app = express();
 
+app.use(securityHeaders);
+app.use(createRateLimiter({ windowMs: 60_000, max: 120 }));
 app.use(cors({ origin: process.env.CORS_ORIGIN || "*" }));
 app.use(express.json());
 
@@ -18,6 +22,7 @@ app.get("/health", (req, res) => {
   });
 });
 
+app.use("/api/auth", authRouter);
 app.use("/api/sellers", sellersRouter);
 app.use("/api/catalog", catalogRouter);
 app.use("/api/orders", ordersRouter);

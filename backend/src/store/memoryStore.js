@@ -76,6 +76,7 @@ export const createInitialStore = () => ({
     },
   ],
   orders: [],
+  users: [],
 });
 
 export const store = createInitialStore();
@@ -85,4 +86,5 @@ export function resetStore() {
   store.sellers = fresh.sellers;
   store.properties = fresh.properties;
   store.orders = fresh.orders;
+  store.users = fresh.users;
 }
