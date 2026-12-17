@@ -26,6 +26,7 @@ Full-stack travel booking and hospitality inventory platform built with Next.js 
 - [x] **Assessment 12 — Reviews, Ratings & Wishlist API**: Traveler review submission with live rating recalculation, user-scoped wishlist CRUD, Zod validation, and Supertest tests (`docs/assessment-12-reviews-wishlist.md`).
 - [x] **Assessment 13 — Promo Codes & Loyalty Engine**: Active promo validation (`WELCOME10`, `FLAT1000`), discount capping, loyalty earn/redeem with tiers, and Supertest tests (`docs/assessment-13-promos-loyalty.md`).
 - [x] **Assessment 14 — Notifications & Audit Trail**: Multi-channel notification dispatcher (`EMAIL`/`SMS`/`WHATSAPP`), automatic audit logging, queryable `/api/audit` trail, and Supertest tests (`docs/assessment-14-notifications-audit.md`).
+- [x] **Assessment 15 — Final E2E Verification & Release Readiness**: Full traveler journey smoke test (`e2eSmoke.test.js`) across all modules plus final Render + Vercel production deployment guide (`docs/assessment-15-final-release-deployment.md`).
 
 ## Local Setup & Verification
 ```bash
